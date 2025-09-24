@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>摸鱼小说栏设置</title>
+  <style>
+    body {
+      width: 320px;
+      padding: 16px;
+      font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      margin: 0;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      color: #2d3748;
+      margin: 0 0 8px 0;
+      font-weight: 600;
+    }
+
+    .header p {
+      font-size: 12px;
+      color: #718096;
+      margin: 0;
+    }
+
+    .control-group {
+      margin-bottom: 16px;
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 14px;
+      color: #2d3748;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #cbd5e0;
+      transition: .4s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #667eea;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    select, input[type="range"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      font-size: 14px;
+      background: white;
+    }
+
+    input[type="range"] {
+      padding: 0;
+      height: 6px;
+      background: #e2e8f0;
+      outline: none;
+      border-radius: 3px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      background: #667eea;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .speed-display {
+      text-align: center;
+      font-size: 12px;
+      color: #718096;
+      margin-top: 4px;
+    }
+
+    .status {
+      text-align: center;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    .status.active {
+      background: #c6f6d5;
+      color: #22543d;
+      border: 1px solid #9ae6b4;
+    }
+
+    .status.inactive {
+      background: #fed7d7;
+      color: #742a2a;
+      border: 1px solid #fc8181;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #a0aec0;
+      margin-top: 16px;
+    }
+
+    .manage-btn {
+      margin-top: 8px;
+      padding: 6px 12px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .manage-btn:hover {
+      background: #5a67d8;
+    }
+
+    /* 模态框样式 */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 5% auto;
+      padding: 0;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 500px;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .close {
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .close:hover {
+      opacity: 0.7;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .add-novel-section, .novel-list-section {
+      margin-bottom: 24px;
+    }
+
+    .add-novel-section h3, .novel-list-section h3 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      color: #2d3748;
+    }
+
+    #novelTitle {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .input-methods {
+      display: flex;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .method-tab {
+      padding: 8px 16px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      font-size: 14px;
+      color: #718096;
+    }
+
+    .method-tab.active {
+      color: #667eea;
+      border-bottom-color: #667eea;
+    }
+
+    .input-method {
+      display: none;
+    }
+
+    .input-method.active {
+      display: block;
+    }
+
+    #novelContent {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Microsoft YaHei', Arial, sans-serif;
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .upload-area {
+      border: 2px dashed #cbd5e0;
+      border-radius: 8px;
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .upload-area:hover {
+      border-color: #667eea;
+      background-color: #f7fafc;
+    }
+
+    .upload-area.dragover {
+      border-color: #667eea;
+      background-color: #ebf8ff;
+    }
+
+    .upload-text p {
+      margin: 4px 0;
+      color: #4a5568;
+    }
+
+    .upload-hint {
+      font-size: 12px;
+      color: #a0aec0;
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 10px;
+      background: #48bb78;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .action-btn:hover {
+      background: #38a169;
+    }
+
+    .novel-list {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .novel-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      background: white;
+    }
+
+    .novel-info {
+      flex: 1;
+    }
+
+    .novel-name {
+      font-weight: 500;
+      color: #2d3748;
+      margin-bottom: 4px;
+    }
+
+    .novel-stats {
+      font-size: 12px;
+      color: #718096;
+    }
+
+    .novel-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-small {
+      padding: 4px 8px;
+      border: none;
+      border-radius: 3px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-edit {
+      background: #4299e1;
+      color: white;
+    }
+
+    .btn-delete {
+      background: #f56565;
+      color: white;
+    }
+
+    .btn-small:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>📚 摸鱼小说栏</h1>
+    <p>让导航栏变成你的私人阅读角落</p>
+  </div>
+
+  <div id="status" class="status inactive">
+    当前状态：未激活
+  </div>
+
+  <div class="control-group">
+    <label>
+      启用摸鱼模式
+      <div style="margin-top: 8px;">
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggleSwitch">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </label>
+  </div>
+
+  <div class="control-group">
+    <label for="novelSelect">选择小说：</label>
+    <select id="novelSelect">
+      <option value="三体">三体</option>
+      <option value="流浪地球">流浪地球</option>
+      <option value="平凡的世界">平凡的世界</option>
+    </select>
+    <button id="manageNovels" class="manage-btn">📚 管理小说</button>
+  </div>
+
+  <div class="control-group">
+    <label for="speedRange">切换速度：</label>
+    <input type="range" id="speedRange" min="1000" max="10000" step="500" value="3000">
+    <div class="speed-display" id="speedDisplay">3.0 秒/句</div>
+  </div>
+
+  <div class="footer">
+    v1.0.0 | 让摸鱼变得优雅
+  </div>
+
+  <!-- 小说管理弹窗 -->
+  <div id="novelModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📚 小说管理</h2>
+        <span class="close">&times;</span>
+      </div>
+      
+      <div class="modal-body">
+        <!-- 添加新小说 -->
+        <div class="add-novel-section">
+          <h3>添加新小说</h3>
+          <input type="text" id="novelTitle" placeholder="输入小说名称" maxlength="20">
+          
+          <div class="input-methods">
+            <div class="method-tab active" data-method="paste">📝 粘贴文本</div>
+            <div class="method-tab" data-method="upload">📁 上传文件</div>
+          </div>
+          
+          <div id="pasteMethod" class="input-method active">
+            <textarea id="novelContent" placeholder="粘贴小说内容...&#10;&#10;提示：&#10;- 每行一句话，或用句号、感叹号、问号分隔&#10;- 系统会自动分句处理&#10;- 建议每次添加50-200句" rows="8"></textarea>
+          </div>
+          
+          <div id="uploadMethod" class="input-method">
+            <div class="upload-area" id="uploadArea">
+              <input type="file" id="fileInput" accept=".txt" style="display: none;">
+              <div class="upload-text">
+                <p>📁 点击选择txt文件或拖拽到此处</p>
+                <p class="upload-hint">支持UTF-8编码的txt文件</p>
+              </div>
+            </div>
+          </div>
+          
+          <button id="addNovel" class="action-btn">➕ 添加小说</button>
+        </div>
+        
+        <!-- 已有小说列表 -->
+        <div class="novel-list-section">
+          <h3>已有小说</h3>
+          <div id="novelList" class="novel-list">
+            <!-- 动态生成小说列表 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+/* 摸鱼小说栏样式 */
+.moyu-novel-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  font-family: 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+  min-height: 40px;
+  transition: all 0.3s ease;
+}
+
+.moyu-novel-text {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  flex: 1;
+  margin-right: 12px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  animation: fadeInText 0.5s ease-in;
+}
+
+.moyu-novel-info {
+  color: #e0e6ff;
+  font-size: 12px;
+  font-weight: 300;
+  opacity: 0.8;
+  white-space: nowrap;
+  background: rgba(255,255,255,0.1);
+  padding: 2px 8px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+@keyframes fadeInText {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .moyu-novel-container {
+    flex-direction: column;
+    text-align: center;
+    padding: 6px 12px;
+  }
+  
+  .moyu-novel-text {
+    margin-right: 0;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+  
+  .moyu-novel-info {
+    font-size: 11px;
+  }
+}
+
+/* 深色主题适配 */
+@media (prefers-color-scheme: dark) {
+  .moyu-novel-container {
+    background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+}
+
+/* 确保在各种网站上都能正常显示 */
+.moyu-novel-container * {
+  box-sizing: border-box;
+}
+
+/* 防止被网站样式覆盖 */
+nav .moyu-novel-container,
+.nav .moyu-novel-container,
+.navbar .moyu-novel-container {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}

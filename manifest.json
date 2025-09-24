@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "摸鱼小说栏 - MoyuNovelBar",
+  "version": "1.0.0",
+  "description": "将网站导航栏变为自动轮播小说，让摸鱼变得简单而隐蔽",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "摸鱼小说栏设置"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["novels/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

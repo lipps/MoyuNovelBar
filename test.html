@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>摸鱼小说栏 - 测试页面</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+        }
+        
+        /* 模拟各种导航栏样式 */
+        .navbar {
+            background: #333;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+        }
+        
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            padding: 8px 12px;
+        }
+        
+        .nav-horizontal {
+            background: #007bff;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .nav-horizontal ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        
+        .nav-horizontal li {
+            margin-right: 30px;
+        }
+        
+        .nav-horizontal a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .header-nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 12px 25px;
+            margin-bottom: 20px;
+        }
+        
+        .header-nav .nav-item {
+            display: inline-block;
+            margin-right: 25px;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .test-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .instruction {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <!-- 测试导航栏1：标准navbar -->
+    <nav class="navbar">
+        <a href="#home">首页</a>
+        <a href="#about">关于我们</a>
+        <a href="#services">服务</a>
+        <a href="#contact">联系我们</a>
+        <a href="#blog">博客</a>
+    </nav>
+    
+    <!-- 测试导航栏2：水平列表 -->
+    <nav class="nav-horizontal">
+        <ul>
+            <li><a href="#products">产品</a></li>
+            <li><a href="#solutions">解决方案</a></li>
+            <li><a href="#support">技术支持</a></li>
+            <li><a href="#downloads">下载中心</a></li>
+        </ul>
+    </nav>
+    
+    <!-- 测试导航栏3：头部导航 -->
+    <div class="header-nav">
+        <span class="nav-item">新闻资讯</span>
+        <span class="nav-item">行业动态</span>
+        <span class="nav-item">技术文档</span>
+        <span class="nav-item">开发者中心</span>
+        <span class="nav-item">社区论坛</span>
+    </div>
+    
+    <div class="content">
+        <h1>🧪 摸鱼小说栏测试页面</h1>
+        
+        <div class="test-info">
+            <h3>📋 测试说明</h3>
+            <p>本页面包含了三种不同样式的导航栏，用于测试"摸鱼小说栏"插件的兼容性和效果。</p>
+        </div>
+        
+        <div class="instruction">
+            <h3>🚀 测试步骤</h3>
+            <ol>
+                <li>确保已安装"摸鱼小说栏"插件</li>
+                <li>点击浏览器工具栏中的插件图标</li>
+                <li>开启"摸鱼模式"开关</li>
+                <li>观察页面顶部的导航栏是否被替换为小说内容</li>
+                <li>尝试切换不同的小说和调节速度</li>
+                <li>刷新页面测试插件的持久性</li>
+            </ol>
+        </div>
+        
+        <h3>🎯 预期效果</h3>
+        <ul>
+            <li>✅ 页面顶部的导航栏应该被替换为小说内容</li>
+            <li>✅ 小说文字应该自动轮播切换</li>
+            <li>✅ 显示效果应该美观且易读</li>
+            <li>✅ 不同的导航栏样式都应该被正确识别和替换</li>
+        </ul>
+        
+        <h3>📝 测试记录</h3>
+        <p>请在测试过程中记录以下信息：</p>
+        <ul>
+            <li>哪些导航栏被成功替换了？</li>
+            <li>替换后的显示效果如何？</li>
+            <li>是否有样式冲突或显示异常？</li>
+            <li>切换速度是否正常？</li>
+            <li>刷新页面后是否保持状态？</li>
+        </ul>
+        
+        <h3>🔧 故障排除</h3>
+        <p>如果插件没有正常工作，请检查：</p>
+        <ul>
+            <li>插件是否已正确安装并启用</li>
+            <li>浏览器控制台是否有错误信息</li>
+            <li>是否需要刷新页面</li>
+            <li>插件设置是否正确</li>
+        </ul>
+        
+        <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 5px; text-align: center;">
+            <h4>🎉 测试完成后</h4>
+            <p>如果一切正常，恭喜你！"摸鱼小说栏"插件已经可以正常使用了。</p>
+            <p>现在你可以在任何网站上享受隐蔽的阅读时光！</p>
+        </div>
+    </div>
+</body>
+</html>
